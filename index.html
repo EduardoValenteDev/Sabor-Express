@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sabor Express</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg: #f7f5f0;
+        --surface: #ffffff;
+        --border: #e4e1d9;
+        --text: #1a1a18;
+        --muted: #7a7870;
+        --accent: #c4501a;
+        --accent-light: #faece7;
+        --on: #3b6d11;
+        --on-bg: #eaf3de;
+        --off: #5f5e5a;
+        --off-bg: #f1efe8;
+        --radius: 12px;
+        --radius-sm: 8px;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+      }
+
+      /* ---------- HEADER ---------- */
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        padding: 1.5rem 2rem;
+        display: flex;
+        align-items: baseline;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      header h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--text);
+      }
+
+      header span {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      /* ---------- LAYOUT ---------- */
+      main {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 2rem 1.5rem;
+      }
+
+      /* ---------- TABS ---------- */
+      .tabs {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 1.75rem;
+      }
+
+      .tab {
+        padding: 9px 20px;
+        border-radius: 50px;
+        border: 1px solid var(--border);
+        background: transparent;
+        font-family: "DM Sans", sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--muted);
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+
+      .tab:hover {
+        background: var(--surface);
+        color: var(--text);
+      }
+
+      .tab.active {
+        background: var(--text);
+        color: #fff;
+        border-color: var(--text);
+      }
+
+      /* ---------- STATS ---------- */
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 1.5rem;
+      }
+
+      .stat {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1rem 1.25rem;
+      }
+
+      .stat-label {
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .stat-value {
+        font-family: "Playfair Display", serif;
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      /* ---------- CARDS ---------- */
+      #lista {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1rem 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        animation: fadeUp 0.2s ease both;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .card-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--accent-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        flex-shrink: 0;
+      }
+
+      .card-body {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .card-name {
+        font-weight: 500;
+        font-size: 15px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .card-cat {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      .badge {
+        font-size: 11px;
+        font-weight: 500;
+        padding: 4px 12px;
+        border-radius: 50px;
+        flex-shrink: 0;
+      }
+
+      .badge-on {
+        background: var(--on-bg);
+        color: var(--on);
+      }
+      .badge-off {
+        background: var(--off-bg);
+        color: var(--off);
+      }
+
+      .btn-toggle {
+        flex-shrink: 0;
+        border: 1px solid var(--border);
+        background: transparent;
+        border-radius: var(--radius-sm);
+        padding: 7px 14px;
+        font-size: 12px;
+        font-family: "DM Sans", sans-serif;
+        font-weight: 500;
+        color: var(--muted);
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+
+      .btn-toggle:hover {
+        background: var(--bg);
+        color: var(--text);
+        border-color: var(--text);
+      }
+
+      /* ---------- EMPTY ---------- */
+      .empty {
+        text-align: center;
+        padding: 3rem 0;
+        color: var(--muted);
+        font-size: 14px;
+        font-style: italic;
+      }
+
+      /* ---------- FORM ---------- */
+      .form-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        max-width: 480px;
+      }
+
+      .form-card h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 18px;
+        font-weight: 500;
+        margin-bottom: 1.25rem;
+        color: var(--text);
+      }
+
+      .form-group {
+        margin-bottom: 1rem;
+      }
+
+      .form-group label {
+        display: block;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 6px;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        color: var(--text);
+        background: var(--bg);
+        outline: none;
+        transition: border-color 0.15s;
+      }
+
+      .form-group input:focus {
+        border-color: var(--accent);
+      }
+
+      .btn-submit {
+        width: 100%;
+        margin-top: 0.5rem;
+        padding: 11px;
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        border-radius: var(--radius-sm);
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition:
+          opacity 0.15s,
+          transform 0.1s;
+      }
+
+      .btn-submit:hover {
+        opacity: 0.9;
+      }
+      .btn-submit:active {
+        transform: scale(0.98);
+      }
+      .btn-submit:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      /* ---------- MENSAGENS ---------- */
+      .msg {
+        padding: 10px 14px;
+        border-radius: var(--radius-sm);
+        font-size: 13px;
+        margin-bottom: 1rem;
+      }
+      .msg-ok {
+        background: var(--on-bg);
+        color: var(--on);
+      }
+      .msg-erro {
+        background: var(--accent-light);
+        color: var(--accent);
+      }
+
+      /* ---------- LOADING ---------- */
+      .loading {
+        text-align: center;
+        padding: 2rem;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      /* ---------- PANEL ---------- */
+      .panel {
+        display: none;
+      }
+      .panel.active {
+        display: block;
+      }
+
+      /* ---------- RESPONSIVE ---------- */
+      @media (max-width: 480px) {
+        header {
+          padding: 1rem;
+        }
+        main {
+          padding: 1.25rem 1rem;
+        }
+        .stats {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 8px;
+        }
+        .stat-value {
+          font-size: 22px;
+        }
+        .badge {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Sabor Express</h1>
+      <span>Gerenciamento de restaurantes</span>
+    </header>
+
+    <main>
+      <div class="tabs">
+        <button class="tab active" onclick="trocarAba('lista')">
+          Restaurantes
+        </button>
+        <button class="tab" onclick="trocarAba('cadastro')">
+          Cadastrar novo
+        </button>
+      </div>
+
+      <!-- ABA LISTA -->
+      <div id="panel-lista" class="panel active">
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label">Total</div>
+            <div class="stat-value" id="stat-total">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Ativos</div>
+            <div class="stat-value" id="stat-ativos">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Inativos</div>
+            <div class="stat-value" id="stat-inativos">—</div>
+          </div>
+        </div>
+        <div id="lista">
+          <div class="loading">Carregando restaurantes...</div>
+        </div>
+      </div>
+
+      <!-- ABA CADASTRO -->
+      <div id="panel-cadastro" class="panel">
+        <div class="form-card">
+          <h2>Novo restaurante</h2>
+          <div id="msg-form"></div>
+          <div class="form-group">
+            <label>Nome</label>
+            <input
+              type="text"
+              id="input-nome"
+              placeholder="Ex: Cantina da Maria"
+            />
+          </div>
+          <div class="form-group">
+            <label>Categoria</label>
+            <input
+              type="text"
+              id="input-cat"
+              placeholder="Ex: Italiano, Fitness, Prato Feito..."
+            />
+          </div>
+          <button class="btn-submit" id="btn-cadastrar" onclick="cadastrar()">
+            Cadastrar restaurante
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      const API = "";
+
+      const emojis = {
+        Fitness: "🥗",
+        "Prato Feito": "🍽️",
+        Italiano: "🍕",
+        Japonês: "🍱",
+        Brasileiro: "🫘",
+        Árabe: "🧆",
+        Vegano: "🌱",
+        Lanches: "🍔",
+        "Frutos do Mar": "🦐",
+      };
+      const getEmoji = (c) => emojis[c] || "🍴";
+
+      // ---- Buscar e renderizar lista ----
+      async function carregarLista() {
+        try {
+          const res = await fetch(`${API}/restaurantes`);
+          const data = await res.json();
+          renderLista(data);
+        } catch (e) {
+          document.getElementById("lista").innerHTML =
+            '<div class="empty">Não foi possível conectar à API. Verifique se o Flask está rodando.</div>';
+        }
+      }
+
+      function renderLista(data) {
+        const ativos = data.filter((r) => r.ativo).length;
+        const inativos = data.length - ativos;
+
+        document.getElementById("stat-total").textContent = data.length;
+        document.getElementById("stat-ativos").textContent = ativos;
+        document.getElementById("stat-inativos").textContent = inativos;
+
+        if (!data.length) {
+          document.getElementById("lista").innerHTML =
+            '<div class="empty">Nenhum restaurante cadastrado ainda.</div>';
+          return;
+        }
+
+        document.getElementById("lista").innerHTML = data
+          .map(
+            (r) => `
+      <div class="card">
+        <div class="card-icon">${getEmoji(r.categoria)}</div>
+        <div class="card-body">
+          <div class="card-name">${r.nome}</div>
+          <div class="card-cat">${r.categoria}</div>
+        </div>
+        <span class="badge ${r.ativo ? "badge-on" : "badge-off"}">${r.ativo ? "Ativo" : "Inativo"}</span>
+        <button class="btn-toggle" onclick="alternar('${r.nome}')">
+          ${r.ativo ? "Desativar" : "Ativar"}
+        </button>
+      </div>
+    `,
+          )
+          .join("");
+      }
+
+      // ---- Alternar estado ----
+      async function alternar(nome) {
+        await fetch(
+          `${API}/restaurantes/${encodeURIComponent(nome)}/alternar`,
+          { method: "PUT" },
+        );
+        carregarLista();
+      }
+
+      // ---- Cadastrar ----
+      async function cadastrar() {
+        const nome = document.getElementById("input-nome").value.trim();
+        const cat = document.getElementById("input-cat").value.trim();
+        const msg = document.getElementById("msg-form");
+        const btn = document.getElementById("btn-cadastrar");
+
+        if (!nome || !cat) {
+          msg.innerHTML =
+            '<div class="msg msg-erro">Preencha todos os campos.</div>';
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = "Cadastrando...";
+
+        try {
+          const res = await fetch(`${API}/restaurantes`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ nome, categoria: cat }),
+          });
+          const data = await res.json();
+          msg.innerHTML = `<div class="msg msg-ok">${data.mensagem}</div>`;
+          document.getElementById("input-nome").value = "";
+          document.getElementById("input-cat").value = "";
+          setTimeout(() => {
+            msg.innerHTML = "";
+            trocarAba("lista");
+          }, 1600);
+        } catch (e) {
+          msg.innerHTML =
+            '<div class="msg msg-erro">Erro ao conectar com a API.</div>';
+        }
+
+        btn.disabled = false;
+        btn.textContent = "Cadastrar restaurante";
+      }
+
+      // ---- Trocar aba ----
+      function trocarAba(aba) {
+        document
+          .querySelectorAll(".tab")
+          .forEach((el, i) =>
+            el.classList.toggle("active", ["lista", "cadastro"][i] === aba),
+          );
+        document
+          .querySelectorAll(".panel")
+          .forEach((el) => el.classList.remove("active"));
+        document.getElementById(`panel-${aba}`).classList.add("active");
+        if (aba === "lista") carregarLista();
+      }
+
+      // ---- Init ----
+      carregarLista();
+    </script>
+  </body>
+</html>
